@@ -54,7 +54,8 @@ ALL_AVAILABLE_TARGETS = \
 	serial-cyberjack \
 	serial-f81232 \
 	serial-garmin_gps \
-	serial-iuu_phoenix
+	serial-iuu_phoenix \
+	serial-keyspan_pda
 
 # Read active targets from the list file for 'make all'
 TARGETS = $(shell cat tests/list.txt)
