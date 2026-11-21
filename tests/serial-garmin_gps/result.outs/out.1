@@ -1,0 +1,87 @@
+event: connect, length: 0
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 64
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 18
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 9
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 39
+ep0: transferred 9 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 39
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 39
+ep0: transferred 39 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x300, wIndex: 0x0, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x302, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x301, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x303, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x0 (OUT), bRequest: 0x9, wValue: 0x1, wIndex: 0x0, wLength: 0
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_SET_CONFIGURATION
+ep0: int_in = ep#2
+ep0: bulk_in = ep#0
+ep0: bulk_out = ep#1
+[TEST] Waiting for device...
+[TEST] OK: open succeeded
+[TEST] OK: TCSETS(9600 8N1) -> 9600 8N1
+[TEST] OK: INFO_RESP: version 0.36, mode 1, serial 0x12345678
+[TEST]     device: START_SESSION requests 3, application packets 0 (last id -1, size -1), other 0
+[TEST] OK: SET_MODE with wrong size: Input/output error
+[TEST] OK: SET_DEF_MODE serial
+[TEST] OK: SET_MODE native
+[TEST] OK: INFO_RESP: version 0.36, mode 0, serial 0x12345678
+[TEST] OK: write product request (in two parts)
+[TEST] OK: read product data: 14 00 00 00 ff 00 00 00 0a 00 00 00 10 00 cc 01 65 54 72 65 78 00
+[TEST]     device: START_SESSION requests 3, application packets 1 (last id 254, size 0), other 0
+[TEST] OK: read PVT data: 14 00 00 00 33 00 00 00 04 00 00 00 01 02 03 04
+[TEST] OK: write abort transfer command
+[TEST] OK: PVT data dropped after abort
+[TEST] OK: write product request
+[TEST] OK: read product data: 14 00 00 00 ff 00 00 00 0a 00 00 00 10 00 cc 01 65 54 72 65 78 00
+[TEST]     device: START_SESSION requests 3, application packets 3 (last id 254, size 0), other 0
+[TEST] OK: SET_MODE serial
+[TEST] OK: write serial packet with bad checksum
+[TEST] OK: write serial product request
+[TEST] OK: read ACK: 10 06 02 fe 00 fa 10 03
+[TEST]     device: START_SESSION requests 3, application packets 4 (last id 254, size 0), other 0
+[TEST] OK: read serial product data: 10 ff 0a 10 10 00 cc 01 65 54 72 65 78 00 12 10 03
+[TEST] OK: write ACK
+[TEST] OK: TIOCMGET not supported (ENOTTY)
+[TEST] OK: TIOCSBRK not supported (ENOTTY)
+[TEST] OK: closed
+[TEST] Done

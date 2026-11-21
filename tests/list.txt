@@ -42,3 +42,4 @@ serial-ark3116
 serial-belkin_sa
 serial-cyberjack
 serial-f81232
+serial-garmin_gps
