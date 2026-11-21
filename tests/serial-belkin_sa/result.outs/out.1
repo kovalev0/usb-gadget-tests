@@ -1,0 +1,95 @@
+event: connect, length: 0
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 64
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 18
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 9
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 39
+ep0: transferred 9 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 39
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 39
+ep0: transferred 39 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x300, wIndex: 0x0, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x302, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x301, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x303, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x0 (OUT), bRequest: 0x9, wValue: 0x1, wIndex: 0x0, wLength: 0
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_SET_CONFIGURATION
+ep0: bulk_in = ep#0
+ep0: bulk_out = ep#1
+ep0: int_in = ep#2
+[TEST] Waiting for device...
+[TEST] OK: open succeeded
+[TEST]     device: baud div -1 stop -1 data -1 parity -1 flow -1 DTR -1 RTS -1 break -1
+[TEST] OK: TCSETS(9600 8N1) -> 9600 8N1
+[TEST]     device: baud div 24 stop -1 data -1 parity -1 flow 0 DTR -1 RTS -1 break -1
+[TEST] OK: TCSETS(115200 7O2 CRTSCTS) -> 115200 7O2 CRTSCTS
+[TEST]     device: baud div 2 stop 1 data 2 parity 2 flow 1 DTR -1 RTS -1 break -1
+[TEST] OK: TCSETS(460800 8S1) -> 230400 8E1
+[TEST]     device: baud div 1 stop 0 data 3 parity 1 flow 0 DTR -1 RTS -1 break -1
+[TEST] OK: TCSETS(50 8N1) -> 50 8N1
+[TEST]     device: baud div 4608 stop 0 data 3 parity 0 flow 0 DTR -1 RTS -1 break -1
+[TEST] OK: TCSETS(0 8N1) -> 0 8N1
+[TEST]     device: baud div 4608 stop 0 data 3 parity 0 flow 0 DTR 0 RTS 0 break -1
+[TEST] OK: TCSETS(9600 8N1) -> 9600 8N1
+[TEST]     device: baud div 24 stop 0 data 3 parity 0 flow 0 DTR 1 RTS 1 break -1
+[TEST] OK: TIOCMSET DTR
+[TEST] OK: TIOCMGET: DTR
+[TEST]     device: baud div 24 stop 0 data 3 parity 0 flow 0 DTR 1 RTS 0 break -1
+[TEST] OK: TIOCMBIS DTR RTS
+[TEST] OK: TIOCMGET: DTR RTS
+[TEST]     device: baud div 24 stop 0 data 3 parity 0 flow 0 DTR 1 RTS 1 break -1
+[TEST] OK: TIOCSBRK
+[TEST]     device: baud div 24 stop 0 data 3 parity 0 flow 0 DTR 1 RTS 1 break 1
+[TEST] OK: TIOCCBRK
+[TEST]     device: baud div 24 stop 0 data 3 parity 0 flow 0 DTR 1 RTS 1 break 0
+[TEST] OK: modem status interrupt sent
+[TEST] OK: TIOCMGET: DTR RTS CTS DSR CD
+[TEST] OK: TIOCGICOUNT not supported (ENOTTY)
+[TEST] OK: read after line error: ff 00 00 ff 00 00
+[TEST] OK: write 18 bytes
+[TEST] OK: tcdrain
+[TEST] OK: read 18 bytes: "belkin_sa loopback"
+[TEST] OK: write 2048 bytes
+[TEST] OK: tcdrain
+[TEST] OK: read 2048 bytes, data matches
+[TEST] OK: closed
+[TEST] Done
