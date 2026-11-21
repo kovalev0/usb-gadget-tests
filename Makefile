@@ -56,7 +56,8 @@ ALL_AVAILABLE_TARGETS = \
 	serial-garmin_gps \
 	serial-iuu_phoenix \
 	serial-keyspan_pda \
-	serial-kobil_sct
+	serial-kobil_sct \
+	serial-mct_u232
 
 # Read active targets from the list file for 'make all'
 TARGETS = $(shell cat tests/list.txt)

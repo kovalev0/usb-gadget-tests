@@ -1,0 +1,96 @@
+event: connect, length: 0
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 64
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 18
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 9
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 39
+ep0: transferred 9 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 39
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 39
+ep0: transferred 39 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x300, wIndex: 0x0, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x302, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x301, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x303, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x0 (OUT), bRequest: 0x9, wValue: 0x1, wIndex: 0x0, wLength: 0
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_SET_CONFIGURATION
+ep0: int_status = ep#2
+ep0: int_data = ep#5
+ep0: bulk_out = ep#1
+[TEST] Waiting for device...
+[TEST] OK: open succeeded
+[TEST]     device: divisor -1 LCR 0x03 MCR 0x0b unknown1 -1 CTS flow -1, MSR reads 1
+[TEST] OK: TIOCMGET: DTR RTS CTS DSR
+[TEST] OK: TCSETS(9600 8N1) -> 9600 8N1
+[TEST]     device: divisor 12 LCR 0x03 MCR 0x0b unknown1 0 CTS flow 0, MSR reads 1
+[TEST] OK: TCSETS(57600 7E2 CRTSCTS) -> 57600 7E2 CRTSCTS
+[TEST]     device: divisor 2 LCR 0x1e MCR 0x0b unknown1 0 CTS flow 1, MSR reads 1
+[TEST] OK: TCSETS(230400 8N1) -> 9600 8N1
+[TEST]     device: divisor 12 LCR 0x03 MCR 0x0b unknown1 0 CTS flow 0, MSR reads 1
+[TEST] OK: TCSETS(300 5M1) -> 300 5O1
+[TEST]     device: divisor 384 LCR 0x08 MCR 0x0b unknown1 0 CTS flow 0, MSR reads 1
+[TEST] OK: TCSETS(9600 8N1) -> 9600 8N1
+[TEST]     device: divisor 12 LCR 0x03 MCR 0x0b unknown1 0 CTS flow 0, MSR reads 1
+[TEST] OK: TIOCMBIC RTS
+[TEST] OK: TIOCMGET: DTR CTS DSR
+[TEST]     device: divisor 12 LCR 0x03 MCR 0x09 unknown1 0 CTS flow 0, MSR reads 1
+[TEST] OK: TIOCMBIS RTS
+[TEST] OK: TIOCMGET: DTR RTS CTS DSR
+[TEST] OK: TIOCSBRK
+[TEST]     device: divisor 12 LCR 0x43 MCR 0x0b unknown1 0 CTS flow 0, MSR reads 1
+[TEST] OK: TIOCCBRK
+[TEST]     device: divisor 12 LCR 0x03 MCR 0x0b unknown1 0 CTS flow 0, MSR reads 1
+[TEST] OK: modem status interrupt sent
+[TEST] OK: TIOCMGET: DTR RTS DSR CD
+[TEST] OK: TIOCGICOUNT: cts 1 dsr 0 rng 0 dcd 1 rx 0 tx 0 frame 0 overrun 0 parity 0 brk 0
+[TEST] OK: write 17 bytes
+[TEST] OK: tcdrain
+[TEST] OK: read 17 bytes: "mct_u232 loopback"
+[TEST] OK: write 2048 bytes
+[TEST] OK: tcdrain
+[TEST] OK: read 2048 bytes, data matches
+[TEST] OK: TCSETS(57600 8N1 CRTSCTS) -> 57600 8N1 CRTSCTS
+[TEST] OK: read 8192 bytes, data matches
+[TEST]     device: RTS dropped by throttle: yes, MCR 0x0b
+[TEST] OK: closed
+[TEST]     device: divisor 2 LCR 0x03 MCR 0x08 unknown1 0 CTS flow 1, MSR reads 1
+[TEST] Done
