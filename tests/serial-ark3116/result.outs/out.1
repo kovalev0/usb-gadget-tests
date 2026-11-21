@@ -1,0 +1,97 @@
+event: connect, length: 0
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 64
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 18
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 9
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 39
+ep0: transferred 9 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 39
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 39
+ep0: transferred 39 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x300, wIndex: 0x0, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x302, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x301, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x303, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x0 (OUT), bRequest: 0x9, wValue: 0x1, wIndex: 0x0, wLength: 0
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_SET_CONFIGURATION
+ep0: bulk_in = ep#0
+ep0: bulk_out = ep#1
+ep0: int_in = ep#2
+[TEST] Waiting for device...
+[TEST] OK: open succeeded
+[TEST]     device: IER 0x0c FCR 0x08 LCR 0x13 MCR 0x00 HCR 0x00 EVAL 0x00 divisor 313
+[TEST] OK: TCSETS(9600 8N1) -> 9600 8N1
+[TEST]     device: IER 0x0c FCR 0x08 LCR 0x13 MCR 0x00 HCR 0x00 EVAL 0x00 divisor 313
+[TEST] OK: TCSETS(115200 7E2 CRTSCTS) -> 115200 7E2 CRTSCTS
+[TEST]     device: IER 0x0c FCR 0x08 LCR 0x1e MCR 0x00 HCR 0x03 EVAL 0x00 divisor 26
+[TEST] OK: TCSETS(460800 6O1) -> 460800 6O1
+[TEST]     device: IER 0x0c FCR 0x08 LCR 0x09 MCR 0x00 HCR 0x00 EVAL 0x01 divisor 7
+[TEST] OK: TCSETS(921600 5S1) -> 921600 5S1
+[TEST]     device: IER 0x0c FCR 0x08 LCR 0x38 MCR 0x00 HCR 0x00 EVAL 0x02 divisor 3
+[TEST] OK: TCSETS(50 8N1) -> 9600 8N1
+[TEST] OK: TCSETS(4000000 8N1) -> 9600 8N1
+[TEST]     device: IER 0x0c FCR 0x08 LCR 0x13 MCR 0x00 HCR 0x00 EVAL 0x00 divisor 313
+[TEST] OK: TCSETS(0 8N1) -> 0 8N1
+[TEST] OK: TCSETS(19200 8N1) -> 19200 8N1
+[TEST]     device: IER 0x0c FCR 0x08 LCR 0x13 MCR 0x00 HCR 0x00 EVAL 0x00 divisor 156
+[TEST] OK: TIOCMBIS DTR RTS OUT1 OUT2
+[TEST] OK: TIOCMGET: DTR RTS OUT1 OUT2 CTS DSR
+[TEST] OK: TIOCMBIC RTS OUT1
+[TEST] OK: TIOCMGET: DTR OUT2 CTS DSR
+[TEST]     device: IER 0x0c FCR 0x08 LCR 0x13 MCR 0x09 HCR 0x00 EVAL 0x00 divisor 156
+[TEST] OK: TIOCSBRK
+[TEST]     device: IER 0x0c FCR 0x08 LCR 0x53 MCR 0x09 HCR 0x00 EVAL 0x00 divisor 156
+[TEST] OK: TIOCCBRK
+[TEST]     device: IER 0x0c FCR 0x08 LCR 0x13 MCR 0x09 HCR 0x00 EVAL 0x00 divisor 156
+[TEST] OK: modem status interrupt sent
+[TEST] OK: TIOCMGET: DTR OUT2 CD
+[TEST] OK: TIOCGICOUNT: cts 1 dsr 1 rng 1 dcd 1 rx 0 tx 0 frame 0 overrun 0 parity 0 brk 0
+[TEST] OK: line status interrupt sent
+[TEST] OK: TIOCGICOUNT: cts 1 dsr 1 rng 1 dcd 1 rx 0 tx 0 frame 1 overrun 1 parity 1 brk 1
+[TEST] OK: read after line error: ff 00 00 ff 00 00
+[TEST] OK: write 16 bytes
+[TEST] OK: tcdrain
+[TEST] OK: read 16 bytes: "ark3116 loopback"
+[TEST] OK: TIOCGICOUNT: cts 1 dsr 1 rng 1 dcd 1 rx 0 tx 0 frame 1 overrun 1 parity 1 brk 1
+[TEST] OK: closed
+[TEST]     device: IER 0x00 FCR 0x00 LCR 0x13 MCR 0x09 HCR 0x00 EVAL 0x00 divisor 156
+[TEST] Done

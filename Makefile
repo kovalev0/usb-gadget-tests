@@ -48,7 +48,8 @@ ALL_AVAILABLE_TARGETS = \
 	usblcd \
 	usbsevseg \
 	uss720 \
-	yurex
+	yurex \
+	serial-ark3116
 
 # Read active targets from the list file for 'make all'
 TARGETS = $(shell cat tests/list.txt)

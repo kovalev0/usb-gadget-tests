@@ -38,3 +38,4 @@ usblcd
 usbsevseg
 uss720
 yurex
+serial-ark3116
