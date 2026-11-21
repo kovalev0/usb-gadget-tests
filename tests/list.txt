@@ -47,3 +47,4 @@ serial-iuu_phoenix
 serial-keyspan_pda
 serial-kobil_sct
 serial-mct_u232
+serial-opticon
