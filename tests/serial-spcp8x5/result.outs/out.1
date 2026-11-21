@@ -1,0 +1,92 @@
+event: connect, length: 0
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 64
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 18
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 9
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 32
+ep0: transferred 9 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 32
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 32
+ep0: transferred 32 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x300, wIndex: 0x0, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x302, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x301, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x303, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x0 (OUT), bRequest: 0x9, wValue: 0x1, wIndex: 0x0, wLength: 0
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_SET_CONFIGURATION
+ep0: bulk_in = ep#0
+ep0: bulk_out = ep#1
+[TEST] Waiting for device...
+[TEST] OK: open succeeded
+[TEST]     device: format 0x030b (baud code 0x0b, requests 1), MCR 0x03 (requests 2), work mode 0x0000, SET_CONFIGURATION 2
+[TEST] OK: TCSETS(9600 8N1) -> 9600 8N1
+[TEST]     device: format 0x0305 (baud code 0x05, requests 2), MCR 0x03 (requests 2), work mode 0x0000, SET_CONFIGURATION 2
+[TEST] OK: TCSETS(57600 7E2 CRTSCTS) -> 57600 7E2 CRTSCTS
+[TEST]     device: format 0x360a (baud code 0x0a, requests 3), MCR 0x03 (requests 2), work mode 0x000a, SET_CONFIGURATION 2
+[TEST] OK: TCSETS(300 6O1) -> 300 6O1
+[TEST] OK: TCSETS(921600 5N1) -> 921600 5N1
+[TEST] OK: TCSETS(3000000 8N1) -> 3000000 8N1
+[TEST]     device: format 0x0311 (baud code 0x11, requests 6), MCR 0x03 (requests 2), work mode 0x000a, SET_CONFIGURATION 2
+[TEST] OK: TCSETS(1000000 8N1) -> 1000000 8N1
+[TEST]     device: format 0x030b (baud code 0x0b, requests 7), MCR 0x03 (requests 2), work mode 0x000a, SET_CONFIGURATION 2
+[TEST] OK: TIOCMBIC DTR RTS
+[TEST] OK: TCSETS(0 8N1) -> 0 8N1
+[TEST]     device: format 0x030b (baud code 0x0b, requests 8), MCR 0x00 (requests 3), work mode 0x000a, SET_CONFIGURATION 2
+[TEST] OK: TCSETS(9600 8N1) -> 9600 8N1
+[TEST]     device: format 0x0305 (baud code 0x05, requests 9), MCR 0x03 (requests 4), work mode 0x000a, SET_CONFIGURATION 2
+[TEST] OK: TIOCMGET: DTR RTS CTS DSR CD
+[TEST] OK: TIOCMBIC RTS
+[TEST] OK: TIOCMGET: DTR CTS DSR CD
+[TEST] OK: TIOCMBIS RTS
+[TEST]     device: format 0x0305 (baud code 0x05, requests 9), MCR 0x03 (requests 6), work mode 0x000a, SET_CONFIGURATION 2
+[TEST] OK: TIOCMGET: DTR RTS CTS DSR RI
+[TEST] OK: TIOCSBRK not supported (ENOTTY)
+[TEST] OK: TIOCGICOUNT not supported (ENOTTY)
+[TEST] OK: write 16 bytes
+[TEST] OK: tcdrain
+[TEST] OK: read 16 bytes: "spcp8x5 loopback"
+[TEST] OK: write 2048 bytes
+[TEST] OK: tcdrain
+[TEST] OK: read 2048 bytes, data matches
+[TEST] OK: closed
+[TEST]     device: format 0x0305 (baud code 0x05, requests 9), MCR 0x00 (requests 7), work mode 0x000a, SET_CONFIGURATION 2
+[TEST] Done
