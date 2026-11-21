@@ -28,6 +28,7 @@
 #include <sys/ioctl.h>
 #include <sys/mman.h>
 
+#include <linux/serial.h>
 #include <linux/types.h>
 #include <linux/usb/ch9.h>
 
