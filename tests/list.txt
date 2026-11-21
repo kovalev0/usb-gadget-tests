@@ -40,3 +40,4 @@ uss720
 yurex
 serial-ark3116
 serial-belkin_sa
+serial-cyberjack
