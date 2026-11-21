@@ -51,7 +51,8 @@ ALL_AVAILABLE_TARGETS = \
 	yurex \
 	serial-ark3116 \
 	serial-belkin_sa \
-	serial-cyberjack
+	serial-cyberjack \
+	serial-f81232
 
 # Read active targets from the list file for 'make all'
 TARGETS = $(shell cat tests/list.txt)

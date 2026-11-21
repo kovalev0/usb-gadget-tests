@@ -1,0 +1,104 @@
+event: connect, length: 0
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 64
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 18
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 9
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 39
+ep0: transferred 9 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 39
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 39
+ep0: transferred 39 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x300, wIndex: 0x0, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x302, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x301, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x303, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x0 (OUT), bRequest: 0x9, wValue: 0x1, wIndex: 0x0, wLength: 0
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_SET_CONFIGURATION
+ep0: bulk_in = ep#0
+ep0: bulk_out = ep#1
+ep0: int_in = ep#2
+[TEST] Waiting for device...
+[TEST] OK: open succeeded
+[TEST]     device: IER 0x08 FCR 0x87 LCR 0x03 MCR 0x0b CLK 0 divisor 12
+[TEST] OK: TIOCGSERIAL: baud_base 115200
+[TEST] OK: TIOCMGET: DTR RTS CTS DSR
+[TEST] OK: TIOCGICOUNT not supported (ENOTTY)
+[TEST] OK: TCSETS(9600 8N1) -> 9600 8N1
+[TEST] OK: TCSETS(115200 7E2) -> 115200 7E2
+[TEST]     device: IER 0x08 FCR 0x87 LCR 0x1e MCR 0x0b CLK 0 divisor 1
+[TEST] OK: TCSETS(230400 6O1) -> 230400 6O1
+[TEST]     device: IER 0x08 FCR 0x87 LCR 0x09 MCR 0x0b CLK 3 divisor 4
+[TEST] OK: TIOCGSERIAL: baud_base 921600
+[TEST] OK: TCSETS(1152000 5S1) -> 1152000 5S1
+[TEST]     device: IER 0x08 FCR 0x87 LCR 0x38 MCR 0x0b CLK 1 divisor 1
+[TEST] OK: TCSETS(1500000 8N2) -> 1500000 8N2
+[TEST]     device: IER 0x08 FCR 0x87 LCR 0x07 MCR 0x0b CLK 2 divisor 1
+[TEST] OK: TCSETS(2000000 8N1) -> 1500000 8N1
+[TEST]     device: IER 0x08 FCR 0x87 LCR 0x03 MCR 0x0b CLK 2 divisor 1
+[TEST] OK: TCSETS(0 8N1) -> 0 8N1
+[TEST]     device: IER 0x08 FCR 0x87 LCR 0x03 MCR 0x08 CLK 2 divisor 1
+[TEST] OK: TCSETS(9600 8N1) -> 9600 8N1
+[TEST]     device: IER 0x08 FCR 0x87 LCR 0x03 MCR 0x0b CLK 0 divisor 12
+[TEST] OK: TIOCMBIC DTR RTS
+[TEST] OK: TIOCMBIS RTS
+[TEST] OK: TIOCMBIS OUT1
+[TEST] OK: TIOCMGET: RTS CTS DSR
+[TEST]     device: IER 0x08 FCR 0x87 LCR 0x03 MCR 0x0a CLK 0 divisor 12
+[TEST] OK: TIOCMBIS DTR
+[TEST] OK: TIOCSBRK
+[TEST]     device: IER 0x08 FCR 0x87 LCR 0x43 MCR 0x0b CLK 0 divisor 12
+[TEST] OK: TIOCCBRK
+[TEST]     device: IER 0x08 FCR 0x87 LCR 0x03 MCR 0x0b CLK 0 divisor 12
+[TEST] OK: MSR change interrupt sent
+[TEST] OK: TIOCMGET: DTR RTS DSR CD
+[TEST] OK: TIOCMIWAIT: RI changed
+[TEST] OK: TIOCMGET: DTR RTS DSR CD
+[TEST] OK: read after line errors: ff 00 00 ff 00 70 ff 00 66 6f
+[TEST] OK: write 15 bytes
+[TEST] OK: tcdrain
+[TEST] OK: read 15 bytes: "f81232 loopback"
+[TEST] OK: write 1024 bytes
+[TEST] OK: tcdrain
+[TEST] OK: read 1024 bytes, data matches
+[TEST] OK: closed
+[TEST]     device: IER 0x00 FCR 0x87 LCR 0x03 MCR 0x08 CLK 0 divisor 12
+[TEST] Done
