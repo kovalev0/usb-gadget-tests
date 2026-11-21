@@ -59,7 +59,8 @@ ALL_AVAILABLE_TARGETS = \
 	serial-kobil_sct \
 	serial-mct_u232 \
 	serial-opticon \
-	serial-spcp8x5
+	serial-spcp8x5 \
+	serial-ssu100
 
 # Read active targets from the list file for 'make all'
 TARGETS = $(shell cat tests/list.txt)

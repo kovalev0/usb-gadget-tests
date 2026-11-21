@@ -49,3 +49,4 @@ serial-kobil_sct
 serial-mct_u232
 serial-opticon
 serial-spcp8x5
+serial-ssu100
