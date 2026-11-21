@@ -22,61 +22,69 @@ list_tests() {
 }
 
 run_test() {
-    pushd $(dirname "$(readlink -e "$0")") >/dev/null
-    test_name=$1
-    test_dir="tests/$test_name"
-    test_script="$test_dir/run.sh"
-    result_file="$test_dir/result"
-    result_outs_dir="$test_dir/result.outs"
+    local test_name=$1 test_dir="tests/$1"
+    local test_script="$test_dir/run.sh" result_file="$test_dir/result"
+    local result_outs_dir="$test_dir/result.outs" exit_code expected_result
+
+    if [[ ! $test_name =~ ^[[:alnum:]_][[:alnum:]_.+-]*$ ]]; then
+        echo "Error: invalid test name '$test_name'" >&2
+        return 1
+    fi
 
     if [[ ! -x "$test_script" ]]; then
-        echo "Skipping $test_name: $test_script is not executable or missing."
-        continue
+        echo "$test_name [Failed] ($test_script is not executable or missing)"
+        return 1
     fi
 
     # Check if result.outs directory exists and contains at least out.1
     if [[ ! -d "$result_outs_dir" || ! -f "$result_outs_dir/out.1" ]]; then
-        echo "Skipping $test_name: $result_outs_dir/out.1 is missing."
-        continue
+        echo "$test_name [Failed] ($result_outs_dir/out.1 is missing)"
+        return 1
     fi
 
     echo "Running test: $test_name"
+    # Never compare a file left by an earlier invocation.
+    rm -f -- "$result_file" || return 1
     timeout 60 "$test_script"
     exit_code=$?
 
     if [[ $exit_code -eq 70 ]]; then
         echo -e "$test_name \e[36m[Skip]\e[0m"
-        continue
+        return 0
     fi
-
     if [[ $exit_code -eq 124 ]]; then
         echo -e "$test_name \e[31m[Timeout]\e[0m"
-        continue
+        return 1
     fi
-
+    if [[ $exit_code -ne 0 ]]; then
+        echo -e "$test_name \e[31m[Failed]\e[0m (exit $exit_code)"
+        [[ ! -f "$result_file" ]] || cat "$result_file"
+        return 1
+    fi
     if [[ ! -f "$result_file" ]]; then
         echo -e "$test_name \e[31m[Failed]\e[0m (No result file)"
-        continue
+        return 1
     fi
 
-    # Compare result_file with each expected result in result.outs
-    match_found=false
+    # Do not let an extra fixture turn a reported serial error into a pass.
+    if [[ $test_name == serial-* ]] && grep -q '^\[TEST\] ERR:' "$result_file"; then
+        echo -e "$test_name \e[31m[Failed]\e[0m"
+        grep '^\[TEST\] ERR:' "$result_file"
+        return 1
+    fi
+
     for expected_result in "$result_outs_dir"/out.*; do
         if diff -q "$result_file" "$expected_result" &>/dev/null; then
-            match_found=true
-            break
+            echo -e "$test_name \e[32m[Ok]\e[0m"
+            return 0
         fi
     done
-
-    if [[ "$match_found" == true ]]; then
-        echo -e "$test_name \e[32m[Ok]\e[0m"
-    else
-        echo -e "$test_name \e[31m[Failed]\e[0m"
-        diff "$result_outs_dir/out.1" "$result_file"
-    fi
-
-    popd >/dev/null
+    echo -e "$test_name \e[31m[Failed]\e[0m"
+    diff "$result_outs_dir/out.1" "$result_file"
+    return 1
 }
+
+cd -- "$(dirname "$(readlink -e "$0")")" || exit 1
 
 while [[ $# -gt 0 ]]; do
     case $1 in
@@ -89,10 +97,15 @@ while [[ $# -gt 0 ]]; do
         exit 0
         ;;
     -t|--test)
+        if [[ -z ${2:-} || $2 == -* ]]; then
+            echo "Error: Option $1 requires an argument" >&2
+            show_help
+            exit 1
+        fi
         TEST_NAME="$2"
         shift 2
         ;;
-    -*|--*)
+    -*)
         echo "Error: Unknown option $1" >&2
         show_help
         exit 1
@@ -127,9 +140,14 @@ if [[ "$(cat /sys/class/udc/dummy_udc.0/uevent 2>/dev/null)" != "$EXPECTED_UDC" 
 fi
 
 if [ -n "$TEST_NAME" ]; then
-    run_test $TEST_NAME
+    run_test "$TEST_NAME"
+    exit $?
 else
-    while IFS= read -r test_name; do
-        run_test $test_name
+    status=0
+    [[ -s tests/list.txt ]] || { echo "No tests in tests/list.txt" >&2; exit 1; }
+    while IFS= read -r test_name || [[ -n $test_name ]]; do
+        [[ -n $test_name ]] || continue
+        run_test "$test_name" || status=1
     done < tests/list.txt
+    exit "$status"
 fi
