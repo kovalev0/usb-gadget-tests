@@ -42,6 +42,10 @@ run_test() {
         return 1
     fi
 
+    if ! wait_udc; then
+        echo -e "$test_name \e[31m[Failed]\e[0m (dummy_udc.0 is busy or missing)"
+        return 1
+    fi
     echo "Running test: $test_name"
     # Never compare a file left by an earlier invocation.
     rm -f -- "$result_file" || return 1
@@ -128,15 +132,26 @@ if [[ ! -e /dev/raw-gadget ]]; then
     fi
 fi
 
-# Check if /sys/class/udc/dummy_udc.0/uevent contains the expected value
-EXPECTED_UDC="USB_UDC_NAME=dummy_udc"
-if [[ "$(cat /sys/class/udc/dummy_udc.0/uevent 2>/dev/null)" != "$EXPECTED_UDC" ]]; then
+# A timed-out process may keep the UDC bound while the tty closes.
+# Read a single snapshot. Other uevent keys do not mean the UDC is busy.
+udc_event=/sys/class/udc/dummy_udc.0/uevent
+wait_udc() {
+    local event i
+    for ((i=0; i<=30; i++)); do
+        if [[ -r $udc_event ]]; then
+            event=$'\n'"$(<"$udc_event")"$'\n'
+            if [[ $event == *$'\nUSB_UDC_NAME=dummy_udc\n'* &&
+                  $event != *$'\nUSB_UDC_DRIVER='* ]]; then
+                return 0
+            fi
+        fi
+        (( i == 30 )) || sleep 1
+    done
+    return 1
+}
+
+if [[ ! -e $udc_event ]]; then
     modprobe dummy_hcd
-    sleep 1  # Allow the module to initialize
-    if [[ "$(cat /sys/class/udc/dummy_udc.0/uevent 2>/dev/null)" != "$EXPECTED_UDC" ]]; then
-        echo "Error: dummy_hcd module did not initialize correctly."
-        exit 1
-    fi
 fi
 
 if [ -n "$TEST_NAME" ]; then
