@@ -45,3 +45,4 @@ serial-f81232
 serial-garmin_gps
 serial-iuu_phoenix
 serial-keyspan_pda
+serial-kobil_sct

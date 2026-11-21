@@ -1,0 +1,102 @@
+event: connect, length: 0
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 64
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 18
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 9
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 32
+ep0: transferred 9 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 32
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 32
+ep0: transferred 32 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x300, wIndex: 0x0, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x302, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x301, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x303, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x0 (OUT), bRequest: 0x9, wValue: 0x1, wIndex: 0x0, wLength: 0
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_SET_CONFIGURATION
+ep0: int_in = ep#2
+ep0: int_out = ep#9
+[TEST] Waiting for device...
+[TEST] OK: open succeeded
+[TEST]     device: line 0x0241 dtr 0 rts 0, queue resets 1, version requests 2, blocks 0 (0 bytes)
+[TEST] OK: initial termios: lflag 0x0 iflag 0x1005 ONLCR off
+[TEST] OK: write 7 bytes
+[TEST] OK: response: 21 00 05 41 0d 42 90 00 ba
+[TEST] OK: T=1 response: INF matches, SW 0x9000, LRC matches
+[TEST] OK: TCSETS(1200 8O2) -> 1200 8O2
+[TEST]     device: line 0x0122 dtr 0 rts 0, queue resets 1, version requests 2, blocks 1 (7 bytes)
+[TEST] OK: TCSETS(115200 8N1) -> 9600 8N1
+[TEST]     device: line 0x0211 dtr 0 rts 0, queue resets 1, version requests 2, blocks 1 (7 bytes)
+[TEST] OK: TCSETS(9600 7S1) -> 9600 7E1
+[TEST]     device: line 0x0241 dtr 0 rts 0, queue resets 1, version requests 2, blocks 1 (7 bytes)
+[TEST] OK: TCSETS(9600 8N1) -> 9600 8N1
+[TEST]     device: line 0x0211 dtr 0 rts 0, queue resets 1, version requests 2, blocks 1 (7 bytes)
+[TEST] OK: TIOCMGET: DSR
+[TEST] OK: TIOCMGET:
+[TEST] OK: TIOCMBIS DTR
+[TEST]     device: line 0x0211 dtr 1 rts 0, queue resets 1, version requests 2, blocks 1 (7 bytes)
+[TEST] OK: TIOCMBIC DTR
+[TEST]     device: line 0x0211 dtr 0 rts 0, queue resets 1, version requests 2, blocks 1 (7 bytes)
+[TEST] OK: TIOCMSET DTR RTS
+[TEST]     device: line 0x0211 dtr 1 rts 0, queue resets 1, version requests 2, blocks 1 (7 bytes)
+[TEST] OK: TIOCMSET RTS
+[TEST]     device: line 0x0211 dtr 0 rts 0, queue resets 1, version requests 2, blocks 1 (7 bytes)
+[TEST] OK: TIOCMSET DTR
+[TEST]     device: line 0x0211 dtr 1 rts 0, queue resets 1, version requests 2, blocks 1 (7 bytes)
+[TEST] OK: tcflush
+[TEST]     device: line 0x0211 dtr 1 rts 0, queue resets 2, version requests 2, blocks 1 (7 bytes)
+[TEST] OK: TIOCGICOUNT not supported (ENOTTY)
+[TEST] OK: write 9 bytes
+[TEST] OK: response: 21 00 07 68 65 6c 6c 6f 90 00 d4
+[TEST] OK: T=1 response: INF matches, SW 0x9000, LRC matches
+[TEST]     device: line 0x0211 dtr 1 rts 0, queue resets 2, version requests 2, blocks 2 (16 bytes)
+[TEST] OK: write 2 bytes
+[TEST]     device: line 0x0211 dtr 1 rts 0, queue resets 2, version requests 2, blocks 2 (16 bytes)
+[TEST] OK: write 27 bytes
+[TEST] OK: response: 21 00 1b 6b 6f 62 69 6c 20 73 6d 61 72 74 20 63 61 72 64 20 74 65 72 6d 69 6e 61 6c 90 00 80
+[TEST] OK: T=1 response: INF matches, SW 0x9000, LRC matches
+[TEST]     device: line 0x0211 dtr 1 rts 0, queue resets 2, version requests 2, blocks 3 (45 bytes)
+[TEST] OK: write 301 bytes: ENOMEM
+[TEST]     device: line 0x0211 dtr 1 rts 0, queue resets 2, version requests 2, blocks 3 (45 bytes)
+[TEST] OK: closed
+[TEST]     device: line 0x0211 dtr 1 rts 0, queue resets 2, version requests 2, blocks 3 (45 bytes)
+[TEST] Done
