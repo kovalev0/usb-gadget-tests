@@ -1,0 +1,116 @@
+event: connect, length: 0
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 64
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x100, wIndex: 0x0, wLength: 18
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_DEVICE
+ep0: transferred 18 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 9
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 32
+ep0: transferred 9 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x200, wIndex: 0x0, wLength: 32
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_CONFIG
+config->wTotalLength: 32
+ep0: transferred 32 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x300, wIndex: 0x0, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x302, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x301, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x80 (IN), bRequest: 0x6, wValue: 0x303, wIndex: 0x409, wLength: 255
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_GET_DESCRIPTOR
+  desc = USB_DT_STRING
+ep0: transferred 4 bytes (in)
+event: control, length: 8
+  bRequestType: 0x0 (OUT), bRequest: 0x9, wValue: 0x1, wIndex: 0x0, wLength: 0
+  type = USB_TYPE_STANDARD
+  req = USB_REQ_SET_CONFIGURATION
+ep0: bulk_in = ep#0
+ep0: bulk_out = ep#1
+[TEST] Waiting for device...
+[TEST] OK: open succeeded
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 2 reload 152 parity 0x01, clock DIV 100, vcc 0, card resets 0
+[TEST]     device: tx commands 0 (0 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: line settings: 9600 8E2 raw
+[TEST] OK: TCSETS(115200 8N2) -> 115200 8N2
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 0 reload 152 parity 0x00, clock DIV 100, vcc 0, card resets 0
+[TEST]     device: tx commands 0 (0 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: TCSETS(9600 8E2) -> 9600 7E2
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 2 reload 152 parity 0x01, clock DIV 100, vcc 0, card resets 0
+[TEST]     device: tx commands 0 (0 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: TCSETS(1200 7O2) -> 1200 7O2
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 3 reload 48 parity 0x02, clock DIV 100, vcc 0, card resets 0
+[TEST]     device: tx commands 0 (0 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: TCSETS(2400 7E2) -> 2400 7E2
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 3 reload 152 parity 0x01, clock DIV 100, vcc 0, card resets 0
+[TEST]     device: tx commands 0 (0 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: TCSETS(4800 8N2) -> 4800 8N2
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 2 reload 48 parity 0x00, clock DIV 100, vcc 0, card resets 0
+[TEST]     device: tx commands 0 (0 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: TCSETS(230400 8N2) -> 230400 8N2
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 0 reload 204 parity 0x00, clock DIV 100, vcc 0, card resets 0
+[TEST]     device: tx commands 0 (0 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: TCSETS(300 8N2) -> 230400 8N2
+[TEST] OK: TCSETS(460800 8N2) -> 230400 8N2
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 0 reload 204 parity 0x00, clock DIV 100, vcc 0, card resets 0
+[TEST]     device: tx commands 0 (0 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: TCSETS(9600 8N2) -> 9600 8N2
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 2 reload 152 parity 0x00, clock DIV 100, vcc 0, card resets 0
+[TEST]     device: tx commands 0 (0 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: card inserted
+[TEST] OK: TIOCMGET: CD
+[TEST] OK: card removed
+[TEST] OK: TIOCMGET:
+[TEST] OK: card inserted
+[TEST] OK: TIOCMBIS RTS
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 2 reload 152 parity 0x00, clock DIV 100, vcc 0, card resets 1
+[TEST]     device: tx commands 0 (0 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: TIOCGICOUNT not supported (ENOTTY)
+[TEST] OK: write 20 bytes
+[TEST] OK: tcdrain
+[TEST] OK: read 20 bytes: "iuu_phoenix loopback"
+[TEST] OK: write 255 bytes
+[TEST] OK: tcdrain
+[TEST] OK: read 255 bytes, data matches
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 2 reload 152 parity 0x00, clock DIV 100, vcc 0, card resets 1
+[TEST]     device: tx commands 2 (275 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: vcc_mode: 5
+[TEST] OK: write vcc_mode 3
+[TEST] OK: vcc_mode: 3
+[TEST] OK: write vcc_mode 4
+[TEST] OK: vcc_mode: 3
+[TEST] OK: write vcc_mode 5
+[TEST]     device: unlocked 1 uart 1 (cfg 02 98 21), T1 2 reload 152 parity 0x00, clock DIV 100, vcc 5, card resets 1
+[TEST]     device: tx commands 2 (275 bytes), length mismatches 0, unknown commands 0
+[TEST] OK: closed
+[TEST]     device: unlocked 1 uart 0 (cfg 02 98 21), T1 2 reload 152 parity 0x00, clock DIV 100, vcc 5, card resets 1
+[TEST]     device: tx commands 2 (275 bytes), length mismatches 0, unknown commands 0
+[TEST] Done

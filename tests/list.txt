@@ -43,3 +43,4 @@ serial-belkin_sa
 serial-cyberjack
 serial-f81232
 serial-garmin_gps
+serial-iuu_phoenix
