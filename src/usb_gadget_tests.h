@@ -145,6 +145,32 @@ void log_control_request(struct usb_ctrlrequest *ctrl);
 int  usb_tty_open(void);
 void usb_tty_close(int tty_fd);
 
+// Not provided by glibc <termios.h>
+#ifndef TIOCM_OUT1
+#define TIOCM_OUT1	0x2000
+#endif
+#ifndef TIOCM_OUT2
+#define TIOCM_OUT2	0x4000
+#endif
+
+void usb_tty_format_line(struct termios *tio, char *str, size_t len);
+int  usb_tty_print_line(int tty_fd);
+int  usb_tty_set_line(int tty_fd, speed_t speed, tcflag_t cflag);
+int  usb_tty_set_parmrk(int tty_fd, bool on);
+int  usb_tty_set_mctrl(int tty_fd, unsigned long req, int bits);
+int  usb_tty_print_mctrl(int tty_fd);
+int  usb_tty_wait_mctrl(int tty_fd, int mask, int expected);
+int  usb_tty_break(int tty_fd, bool on);
+int  usb_tty_get_icount(int tty_fd, struct serial_icounter_struct *icount);
+int  usb_tty_print_icount(int tty_fd);
+int  usb_tty_read(int tty_fd, char *buf, int len, int timeout_ms);
+void usb_tty_print_hex(const char *prefix, const char *buf, int len);
+int  usb_tty_check_enotty(int tty_fd, unsigned long req, const char *name);
+void usb_tty_pattern(char *buf, int len, int offset);
+int  usb_tty_loopback(int tty_fd, const char *str);
+int  usb_tty_loopback_size(int tty_fd, int len);
+int  usb_tty_read_pattern(int tty_fd, int len);
+
 /*----------------------------------------------------------------------*/
 
 void usb_setup_signals(pthread_t *ep0_tid);
